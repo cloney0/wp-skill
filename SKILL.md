@@ -306,4 +306,3 @@ Verify the generated code:
 - `url(part)` - Replaces `url_get(part)`
 - `get(key)` - Replaces `obj_get(key)`
 - `skip_empty` - Replaces `skip_if_empty`
-- `to_str` - Replaces `to_string`

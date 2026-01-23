@@ -56,10 +56,7 @@ package <name> {
 |------|-------------|---------|
 | `ip` | IP address (v4/v6) | `192.168.1.1`, `::1` |
 | `ip_net` | IP with CIDR | `192.168.1.0/24` |
-| `domain` | Domain name | `example.com` |
-| `email` | Email address | `user@example.com` |
 | `port` | Port number | `80`, `443` |
-| `url` | URL parsing | `http://example.com/path` |
 
 ### HTTP Types
 | Type | Description | Example |
@@ -223,7 +220,7 @@ Match all fields in order; any failure fails the group.
 ### alt (alternative)
 Try fields in order; first success stops.
 ```wpl
-alt(ip, domain)       # Try IP, then domain
+alt(ip, chars)        # Try IP, then text
 ```
 
 ### opt (optional)

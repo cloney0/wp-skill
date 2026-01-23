@@ -189,11 +189,8 @@ str_escaped = read(text) | str_escape ;
 # Convert to JSON string
 json_str = read(obj) | to_json ;
 
-# Convert to string
-str_val = read(digit) | to_str ;
-
-# Legacy alias (still works)
-str_val = read(digit) | to_string ;
+# Type-annotated assignment (implicit conversion in many deployments)
+str_val : chars = read(digit) ;
 
 # IP to integer
 ip_int = read(ip_addr) | ip4_to_int ;
