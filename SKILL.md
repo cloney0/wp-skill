@@ -58,6 +58,35 @@ Log: 192.168.1.1 - - [15/Jan/2024:10:30:00 +0000] "GET /path HTTP/1.1" 200 1234
 - For key-value: `kv`
 - For structured data: `json`
 
+### ⚠️ CRITICAL: Compatibility Mode (Strict `seq` Only)
+
+Some WPL deployments treat `()` as `seq()` and **do not allow nesting group operators (e.g. `alt()`, `opt()`, `some_of()`) inside `seq()`**. To keep generated parsers portable:
+
+- **Default to strict `seq` rules**: inside `()` use only flat fields and field-level sub-parsing pipes.
+- **Do not emit `alt(...)` / `opt(...)` inside `()` unless the user confirms their WPL supports it**.
+- For fields that can be `-`, `""`, or otherwise polymorphic (digit-or-dash, ip:port-or-dash):
+  1. **Parse as `chars` in WPL** to avoid parse failures.
+  2. **Normalize in OML** (keep `*_raw` fields, or type them as `auto`).
+  3. If you must strongly type them in WPL, **split into multiple rules** (one per variant) and attach the same OML model to all those rules.
+
+**Example (split rules instead of nested `alt`)**:
+```wpl
+package /mixed/ {
+  rule flexible_code {
+    (ip:src, digit:code, time_iso:ts)
+  }
+  rule flexible_error {
+    (ip:src, chars:error, time_iso:ts)
+  }
+}
+```
+```oml
+name : mixed_flexible
+rule : /mixed/flexible_code, /mixed/flexible_error
+---
+* : auto = take() ;
+```
+
 ### ⚠️ CRITICAL: Field Count & Position Validation
 
 **WPL rule field count MUST exactly match log field count.**

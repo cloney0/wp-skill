@@ -235,6 +235,14 @@ Match as many fields as possible.
 some_of(ip, digit)    # Match any combination
 ```
 
+### Compatibility Note (No Nested Groups)
+
+Some WPL deployments treat `()` as `seq()` but **do not allow embedding group operators like `alt()` / `opt()` inside `seq()`**. In that case:
+
+- Prefer strict `seq` rules with only flat fields inside `()`.
+- For polymorphic fields (e.g. digit-or-dash), parse as `chars` and normalize later in OML.
+- If you must model alternatives in WPL, split into multiple `rule`s (one per variant) and map them to the same OML model.
+
 ## Separators
 
 ### Priority (high to low)
@@ -538,13 +546,12 @@ package /api/ {
 ### Complex Log with Alternatives
 ```wpl
 package /mixed/ {
-  rule flexible {
-    (
-      ip:src,
-      alt(digit:code, chars:error),
-      opt(ip:proxy),
-      time_iso:ts
-    )
+  # Compatibility-friendly: split into multiple rules (no nested group operators)
+  rule flexible_code {
+    (ip:src, digit:code, time_iso:ts)
+  }
+  rule flexible_error {
+    (ip:src, chars:error, time_iso:ts)
   }
 }
 ```
