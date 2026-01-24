@@ -111,7 +111,7 @@ Log fields by position:
 1. **Count log fields** first: mark each field position with a number
 2. **Count WPL fields**: ensure exact 1:1 mapping
 3. **Each log field gets exactly ONE WPL field** - no duplicates, no omissions
-4. **Use `_^N` to skip** N consecutive placeholder fields (like `- -`)
+4. **Skip placeholders** with `N*_` (e.g. `2*_` for `- -`). If your deployment supports `_^N`, it is equivalent.
 5. **Quote marks are separators**, not content: `"value"` counts as ONE field, not three
 
 **Example validation process**:
@@ -163,7 +163,7 @@ package <namespace> {
 
 **Nginx/Apache access log:**
 ```wpl
-(ip:client_ip, _^2, time/clf:timestamp<[,]>, http/request", http/status, digit:bytes, chars", http/agent")
+(ip:client_ip, 2*_, time/clf:timestamp<[,]>, http/request", http/status, digit:bytes, chars", http/agent")
 ```
 
 **Key-Value pairs:**
