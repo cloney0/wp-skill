@@ -23,9 +23,9 @@
 package /web/ {
   rule combined {
     (
-      ip:client_ip,
-      _^2,
-      time/clf:timestamp<[,]>,
+	      ip:client_ip,
+	      2*_,
+	      time/clf:timestamp<[,]>,
       http/request",
       http/status,
       digit:body_bytes,

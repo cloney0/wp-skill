@@ -156,8 +156,8 @@ http/request"     # Match quoted request
 
 **Count:**
 ```wpl
-_^2               # Skip exactly 2 fields
-_^5               # Skip exactly 5 fields
+2*_               # Skip exactly 2 fields (repeat `_`)
+5*_               # Skip exactly 5 fields (repeat `_`)
 ```
 
 ### Separator
@@ -482,9 +482,9 @@ rule test_plugin {
 package /nginx/ {
   rule access {
     (
-      ip:client_ip,
-      _^2,
-      time/clf:timestamp<[,]>,
+	      ip:client_ip,
+	      2*_,
+	      time/clf:timestamp<[,]>,
       http/request",
       http/status,
       digit:body_bytes,
@@ -500,9 +500,9 @@ package /nginx/ {
 package /nginx/ {
   rule access_validated {
     (
-      ip:client_ip,
-      _^2,
-      time/clf:timestamp<[,]>,
+	      ip:client_ip,
+	      2*_,
+	      time/clf:timestamp<[,]>,
       http/request",
       http/status,
       digit:body_bytes,

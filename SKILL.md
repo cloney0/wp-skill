@@ -36,8 +36,8 @@ WPL parsing **MUST strictly follow the original log field order**.
 ```
 Log: 192.168.1.1 - - [15/Jan/2024:10:30:00 +0000] "GET /path HTTP/1.1" 200 1234
 
-✅ Correct: (ip, _^2, time/clf<[,]>, http/request", http/status, digit, chars")
-❌ Wrong:    (time/clf<[,]>, ip, _^2, http/request", http/status, digit, chars")  # Wrong order
+✅ Correct: (ip, 2*_, time/clf<[,]>, http/request", http/status, digit, chars")
+❌ Wrong:    (time/clf<[,]>, ip, 2*_, http/request", http/status, digit, chars")  # Wrong order
 ```
 
 **Why**: WPL uses sequential parsing - fields are matched left-to-right. Incorrect order causes parsing failures or incorrect data extraction.
@@ -98,20 +98,20 @@ Log fields by position:
 1. [time]     2. ip    3. -    4. -    5. "request"    6. 200    7. 190    8. "-"    9. "UA"    10. "-"
 
 ✅ Correct WPL (10 fields):
-(time/clf<[,]>, ip, _^2, http/request", http/status, digit, chars", chars", chars")
+(time/clf<[,]>, ip, 2*_, http/request", http/status, digit, chars", chars", chars")
 
 ❌ Wrong WPL (9 fields - missing last field):
-(time/clf<[,]>, ip, _^2, http/request", http/status, digit, chars", chars")
+(time/clf<[,]>, ip, 2*_, http/request", http/status, digit, chars", chars")
 
 ❌ Wrong WPL (11 fields - extra field):
-(time/clf<[,]>, ip, _^2, http/request", http/status, digit, chars", chars", chars", chars")
+(time/clf<[,]>, ip, 2*_, http/request", http/status, digit, chars", chars", chars", chars")
 ```
 
 **Validation Checklist**:
 1. **Count log fields** first: mark each field position with a number
 2. **Count WPL fields**: ensure exact 1:1 mapping
 3. **Each log field gets exactly ONE WPL field** - no duplicates, no omissions
-4. **Skip placeholders** with `N*_` (e.g. `2*_` for `- -`). If your deployment supports `_^N`, it is equivalent.
+4. **Skip placeholders** with `N*_` (e.g. `2*_` for `- -`).
 5. **Quote marks are separators**, not content: `"value"` counts as ONE field, not three
 
 **Example validation process**:
@@ -121,11 +121,11 @@ Step 1: Number log fields
   1    2  3  4   5    6   7   8     9    10
 
 Step 2: Write WPL and verify count
-(time/clf<[,]>, ip, _^2, http/request", http/status, digit, chars", chars", chars")
+(time/clf<[,]>, ip, 2*_, http/request", http/status, digit, chars", chars", chars")
      1         2   3   4       5        6      7      8      9     10  ✓ Match
 
 Step 3: Name each field for OML reference
-(time/clf:ts<[,]>, ip:client_ip, _^2, http/request:req", http/status:st, digit:bytes, chars:ref", chars:ua", chars:extra")
+(time/clf:ts<[,]>, ip:client_ip, 2*_, http/request:req", http/status:st, digit:bytes, chars:ref", chars:ua", chars:extra")
 ```
 
 ### Basic WPL Structure
