@@ -362,7 +362,7 @@ name : application_log
 rule : /app/*
 ---
 event_time : time = read(timestamp) | Time::to_ts_zone(0,ms) ;
-class_method : chars = fmt("{}.{}", @class, @method) ;
+class_method : chars = fmt("{class}.{method}", @class, @method) ;
 user : obj = object {
   id : digit = read(user_id),
   ip : ip = read(ip)

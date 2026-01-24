@@ -69,8 +69,9 @@ region = read() {
 
 ### Format String (fmt)
 ```oml
-full = fmt("{}-{}", @user, read(city)) ;
-name = fmt("User: {} from {}", @user, @region) ;
+occur_time : chars = fmt("{date} {time}", @date, @time) ;
+full : chars = fmt("{user}-{city}", @user, read(city)) ;
+name : chars = fmt("User: {user} from {region}", @user, @region) ;
 ```
 - `@ref` is sugar for `read(ref)`
 - At least 1 parameter required
