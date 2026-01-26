@@ -52,7 +52,8 @@ Warp Parse Skill 是一个基于 Claude Code 的技能，可以生成 WPL（Warp
 1. **安装 CC Switch**
 
    ```bash
-   brew install cswitch
+   brew tap farion1231/ccswitch
+   brew install --cask cc-switch
    # 或
    npm install -g cc-switch
    ```
